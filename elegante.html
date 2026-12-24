@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Apê Catete — Guia da casa</title>
+<meta name="description" content="Rua Tavares Bastos, 72, Ap 202, Catete, Rio de Janeiro. Guia da casa.">
+<meta name="theme-color" content="#f8f4ec">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231c2b3a'/><text x='50' y='68' font-size='54' text-anchor='middle' font-family='Georgia,serif' font-style='italic' fill='%23e9dcc1'>C</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="css/elegante.css">
+</head>
+<body>
+
+  <!-- ===== CAPA ===== -->
+  <header class="cover" id="inicio">
+    <div class="cover-img" aria-hidden="true"></div>
+    <div class="cover-top">
+      <span class="mono">C</span>
+      <div class="cover-right"><span class="cover-edition" data-en="House guide · Nº 202">Guia da casa · Nº 202</span><button class="lang-btn" id="lang-toggle"></button></div>
+    </div>
+    <div class="cover-text">
+      <p class="cover-hello" id="cover-hello">Seja muito bem-vindo(a)</p>
+      <h1 data-en="A retreat&lt;br&gt;&lt;em&gt;in Catete&lt;/em&gt;">Um refúgio<br><em>no Catete</em></h1>
+      <p class="cover-addr" data-en="Rua Tavares Bastos, 72 · Apartment 202 · Rio de Janeiro">Rua Tavares Bastos, 72 · Apartamento 202 · Rio de Janeiro</p>
+    </div>
+  </header>
+
+  <!-- Índice fixo -->
+  <nav class="index" id="index" aria-label="Índice" data-en-aria-label="Contents">
+    <a href="#chegada" data-i="I" data-en="Arrival">Chegada</a>
+    <a href="#essenciais" data-i="II" data-en="Essentials">Essenciais</a>
+    <a href="#casa" data-i="III" data-en="The home">A casa</a>
+    <a href="#arredores" data-i="IV" data-en="Surroundings">Arredores</a>
+    <a href="#etiqueta" data-i="V" data-en="Etiquette">Etiqueta</a>
+    <a href="#partida" data-i="VI" data-en="Departure">Partida</a>
+  </nav>
+
+  <main class="paper">
+
+    <!-- Carta de boas-vindas -->
+    <section class="letter fade">
+      <p class="dropcap" id="letter-text" data-en="What a joy to welcome you. This apartment sits on a quiet street in Catete, one of Rio’s most charming and well-located neighbourhoods: a few steps from the metro, the Catete Palace and the gardens of Flamengo Park, with Sugarloaf Mountain on the horizon. We prepared this guide so you feel at home from the very first minute.">Que alegria receber você. Este apartamento fica numa rua tranquila do Catete, um dos bairros mais charmosos e bem localizados do Rio: a poucos passos do metrô, do Palácio do Catete e dos jardins do Aterro do Flamengo, com o Pão de Açúcar no horizonte. Preparamos este guia para que você se sinta em casa desde o primeiro minuto.</p>
+      <p class="signature"><span data-en="With love,">Com carinho,</span><br><span id="sign-names"></span></p>
+    </section>
+
+    <!-- I. CHEGADA -->
+    <section class="chapter" id="chegada">
+      <header class="ch-head fade">
+        <span class="ch-num">I</span>
+        <h2 data-en="Arrival">Chegada</h2>
+        <p data-en="The building has no front desk. We welcome you in person and hand you the keys ourselves.">O prédio não possui portaria. Recebemos você pessoalmente e entregamos as chaves em mãos.</p>
+      </header>
+
+      <div class="hours fade">
+        <div><span>Check-in</span><strong id="t-in"></strong><small data-en="from">a partir de</small></div>
+        <div><span>Check-out</span><strong id="t-out"></strong><small data-en="until">até</small></div>
+      </div>
+
+      <ol class="timeline">
+        <li class="fade">
+          <h3 data-en="Let us know your arrival time">Informe o horário de chegada</h3>
+          <p data-en="So we can arrange the key handover calmly.">Assim organizamos a entrega das chaves com tranquilidade.</p>
+          <div class="eta">
+            <label for="eta-time" data-en="Expected">Previsão</label>
+            <input type="time" id="eta-time" value="15:00">
+            <a class="btn btn-navy" id="eta-send" target="_blank" rel="noopener"><i data-lucide="send"></i> <span data-en="Send on WhatsApp">Enviar por WhatsApp</span></a>
+          </div>
+        </li>
+        <li class="fade">
+          <h3>Rua Tavares Bastos, 72</h3>
+          <p data-en="By ride app, ask to be dropped at the door of number 72. By metro, get off at &lt;em&gt;Catete&lt;/em&gt; or &lt;em&gt;Largo do Machado&lt;/em&gt; stations.">Por aplicativo, peça a corrida até a porta do número 72. De metrô, desça nas estações <em>Catete</em> ou <em>Largo do Machado</em>.</p>
+          <div class="links" id="gps"></div>
+        </li>
+        <li class="fade">
+          <h3 data-en="Welcome at the building door">Recepção na porta do prédio</h3>
+          <p id="txt-entrega"></p>
+          <a class="btn btn-line" id="arrived-send" target="_blank" rel="noopener"><i data-lucide="bell"></i> <span data-en="Let them know I’m here">Avisar que cheguei</span></a>
+        </li>
+        <li class="fade">
+          <h3 data-en="Second floor, apartment 202">Segundo andar, apartamento 202</h3>
+          <p data-en="Make yourself at home. It’s yours for the stay.">Fique à vontade. A casa é sua durante a estadia.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- II. ESSENCIAIS -->
+    <section class="chapter" id="essenciais">
+      <header class="ch-head fade">
+        <span class="ch-num">II</span>
+        <h2 data-en="Essentials">Essenciais</h2>
+      </header>
+      <div class="cards">
+        <article class="card card-navy fade">
+          <span class="card-k"><i data-lucide="wifi"></i> Internet</span>
+          <button class="field" id="wifi-rede"></button>
+          <button class="field" id="wifi-senha"></button>
+        </article>
+        <article class="card fade">
+          <span class="card-k"><i data-lucide="map-pin"></i> <span data-en="Address">Endereço</span></span>
+          <p class="card-big">Rua Tavares Bastos, 72</p>
+          <p class="card-sub" data-en="Apartment 202 · 2nd floor&lt;br&gt;Catete, Rio de Janeiro — RJ">Apartamento 202 · 2º andar<br>Catete, Rio de Janeiro — RJ</p>
+          <button class="btn btn-line btn-sm" id="addr-copy"><i data-lucide="copy"></i> <span data-en="Copy address">Copiar endereço</span></button>
+        </article>
+        <article class="card fade">
+          <span class="card-k"><i data-lucide="key-round"></i> <span data-en="Keys">Chaves</span></span>
+          <p class="card-big" data-en="Handed over in person">Entregues em mãos</p>
+          <p class="card-sub" id="txt-devolucao"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Foto em faixa -->
+    <figure class="band fade" aria-hidden="true"><div class="band-img"></div><figcaption data-en="Flamengo Beach and Sugarloaf Mountain, a few minutes from home.">Praia do Flamengo e Pão de Açúcar, a alguns minutos de casa.</figcaption></figure>
+
+    <!-- III. A CASA -->
+    <section class="chapter" id="casa">
+      <header class="ch-head fade">
+        <span class="ch-num">III</span>
+        <h2 data-en="The home">A casa</h2>
+        <p data-en="Simple instructions to enjoy everything.">Instruções simples para aproveitar tudo.</p>
+      </header>
+      <div class="manuals" id="manuals"></div>
+      <div class="gallery-soon fade" id="gallery-soon">
+        <p data-en="Photo gallery">Galeria de fotos</p>
+        <div class="soon-grid" id="soon-grid"></div>
+      </div>
+    </section>
+
+    <!-- IV. ARREDORES -->
+    <section class="chapter" id="arredores">
+      <header class="ch-head fade">
+        <span class="ch-num">IV</span>
+        <h2 data-en="Surroundings">Arredores</h2>
+        <p data-en="Our pick of the neighbourhood. Tap a place for directions from home.">Nossa curadoria do bairro. Toque em um lugar para abrir o caminho a partir de casa.</p>
+      </header>
+      <div class="tabs fade" role="tablist" id="tabs">
+        <button class="tab active" data-cat="passeios" data-en="Sights">Passeios</button>
+        <button class="tab" data-cat="comer" data-en="Dining">À mesa</button>
+        <button class="tab" data-cat="servicos" data-en="Services">Serviços</button>
+        <button class="tab" data-cat="transporte" data-en="Transport">Transporte</button>
+      </div>
+      <ol class="places" id="places"></ol>
+      <div class="map fade"><iframe id="map" title="Mapa do apartamento" data-en-title="Apartment map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </section>
+
+    <!-- V. ETIQUETA -->
+    <section class="chapter" id="etiqueta">
+      <header class="ch-head fade">
+        <span class="ch-num">V</span>
+        <h2 data-en="House etiquette">Etiqueta da casa</h2>
+        <p data-en="A few agreements for a peaceful life with the neighbours.">Alguns combinados para uma convivência tranquila com os vizinhos.</p>
+      </header>
+      <dl class="rules" id="rules"></dl>
+    </section>
+
+    <!-- VI. PARTIDA -->
+    <section class="chapter" id="partida">
+      <header class="ch-head fade">
+        <span class="ch-num">VI</span>
+        <h2 data-en="Departure">Partida</h2>
+        <p><span data-en="Check-out by">Check-out até as</span> <span id="t-out-2"></span>. <span data-en="A short list to make it easy.">Uma pequena lista para facilitar.</span></p>
+      </header>
+      <div class="depart fade">
+        <div class="depart-count"><strong id="co-n">0</strong><span><span data-en="of">de</span> <b id="co-total"></b></span></div>
+        <ul class="checks" id="checks"></ul>
+      </div>
+      <a class="btn btn-navy btn-block fade" id="co-send" target="_blank" rel="noopener"></a>
+    </section>
+
+    <!-- Encerramento -->
+    <section class="closing fade">
+      <p class="closing-q" data-en="“Come back soon. Catete will miss you.”">“Volte sempre. O Catete vai sentir sua falta.”</p>
+      <p class="closing-sub" data-en="If your stay was special, a review on Airbnb makes all the difference to us.">Se a estadia foi especial, uma avaliação no Airbnb faz toda a diferença para nós.</p>
+      <a class="btn btn-gold" id="airbnb-link" target="_blank" rel="noopener"><i data-lucide="star"></i> <span data-en="Leave a review">Deixar uma avaliação</span></a>
+      <p class="closing-sig" id="closing-sig"></p>
+      <p class="closing-links"><a href="index.html" data-en="Simple version">Versão simples</a> · <a href="tel:192">SAMU 192</a> · <a href="tel:190" data-en="Police 190">Polícia 190</a> · <a href="tel:193" data-en="Fire 193">Bombeiros 193</a></p>
+    </section>
+  </main>
+
+  <!-- Concierge -->
+  <button class="concierge-btn" id="concierge-btn" aria-haspopup="dialog"><i data-lucide="concierge-bell"></i><span>Concierge</span></button>
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+  <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Concierge" hidden>
+    <div class="sheet-grip"></div>
+    <p class="sheet-title" data-en="How can we help?">Como podemos ajudar?</p>
+    <div class="sheet-grid">
+      <a class="sheet-item" id="sh-whats" target="_blank" rel="noopener"><i data-lucide="message-circle"></i><span data-en="Message the hosts">Falar com os anfitriões</span></a>
+      <button class="sheet-item" id="sh-wifi"><i data-lucide="wifi"></i><span data-en="Copy Wi-Fi password">Copiar senha do Wi-Fi</span></button>
+      <a class="sheet-item" id="sh-home" target="_blank" rel="noopener"><i data-lucide="house"></i><span data-en="Directions home">Rota para casa</span></a>
+      <a class="sheet-item" href="#partida" data-close><i data-lucide="log-out"></i><span data-en="Check-out list">Lista de saída</span></a>
+      <a class="sheet-item sheet-sos" href="tel:192"><i data-lucide="ambulance"></i><span>SAMU 192</span></a>
+      <a class="sheet-item sheet-sos" href="tel:190"><i data-lucide="shield-alert"></i><span data-en="Police 190">Polícia 190</span></a>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/elegante.js"></script>
+</body>
+</html>

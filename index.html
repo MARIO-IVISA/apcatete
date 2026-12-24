@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Guia do Hóspede — Apê Catete</title>
+<meta name="description" content="Guia do hóspede: Rua Tavares Bastos, 72, Ap 202, Catete, Rio de Janeiro.">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== TOPO ========== -->
+  <header class="hero" id="inicio">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-top">
+        <span class="hero-badge"><i data-lucide="sparkles"></i> <span data-en="Guest Guide">Guia do Hóspede</span></span>
+        <div class="hero-actions">
+          <a class="cinema-chip" id="cinema-link" href="experiencia.html"><i data-lucide="sparkles"></i> <span data-en="Experience">Experiência</span></a>
+          <button class="lang-btn" id="lang-toggle"></button>
+          <button class="icon-btn" id="theme-toggle" aria-label="Alternar tema claro/escuro" data-en-aria-label="Toggle light/dark theme"><i data-lucide="moon"></i></button>
+        </div>
+      </div>
+
+      <p class="hero-hello" id="hero-hello">Seja bem-vindo(a)!</p>
+      <h1 class="hero-title" data-en="Your home in &lt;em&gt;Catete&lt;/em&gt;">Sua casa no <em>Catete</em></h1>
+      <p class="hero-desc" data-en="Everything you need for your stay, in one place: arrival, Wi-Fi, how-tos, neighbourhood tips and quick help.">Tudo o que você precisa para a estadia, num só lugar: chegada, Wi-Fi, manuais, dicas do bairro e ajuda rápida.</p>
+
+      <div class="address-card">
+        <div class="address-main">
+          <i data-lucide="map-pin"></i>
+          <div>
+            <strong id="addr-rua"></strong>
+            <span id="addr-comp"></span>
+          </div>
+        </div>
+        <button class="chip-btn" data-copy-text="" id="addr-copy"><i data-lucide="copy"></i> <span data-en="Copy">Copiar</span></button>
+      </div>
+
+      <div class="gps-row" id="gps-row"></div>
+
+      <!-- Status da estadia (preenchido via link personalizado) -->
+      <div class="stay-card" id="stay-card"></div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Painel do anfitrião (só com ?anfitriao) -->
+    <section class="host-panel" id="host-panel" hidden></section>
+
+    <!-- Atalhos -->
+    <nav class="quick-tiles" aria-label="Atalhos" data-en-aria-label="Shortcuts">
+      <a href="#wifi" class="tile"><span class="tile-ico ico-green"><i data-lucide="wifi"></i></span><span>Wi-Fi</span></a>
+      <a href="#chegada" class="tile"><span class="tile-ico ico-terra"><i data-lucide="key-round"></i></span><span data-en="Arrival">Chegada</span></a>
+      <a href="#saida" class="tile"><span class="tile-ico ico-gold"><i data-lucide="log-out"></i></span><span>Check-out</span></a>
+      <a href="#" class="tile" id="tile-whats" target="_blank" rel="noopener"><span class="tile-ico ico-whats"><i data-lucide="message-circle"></i></span><span>WhatsApp</span></a>
+    </nav>
+
+    <!-- ========== WI-FI ========== -->
+    <section class="section" id="wifi">
+      <div class="wifi-card">
+        <div class="wifi-head">
+          <span class="wifi-ico"><i data-lucide="wifi"></i></span>
+          <div>
+            <h2>Wi-Fi</h2>
+            <p data-en="Tap to copy, then paste it in your phone settings">Toque para copiar e cole nas configurações do celular</p>
+          </div>
+        </div>
+        <div class="wifi-grid">
+          <button class="wifi-field" id="wifi-rede" data-label="Rede"></button>
+          <button class="wifi-field" id="wifi-senha" data-label="Senha"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CHEGADA ========== -->
+    <section class="section" id="chegada">
+      <div class="section-head">
+        <span class="eyebrow" data-en="Step by step">Passo a passo</span>
+        <h2 data-en="Your arrival">Sua chegada</h2>
+        <p data-en="There is no front desk: &lt;strong&gt;we hand you the keys in person&lt;/strong&gt;. Tick each step as you go.">O prédio não tem portaria: <strong>a gente entrega as chaves em mãos</strong>. Marque cada etapa conforme for avançando.</p>
+      </div>
+
+      <div class="times-row">
+        <div class="time-box"><span><i data-lucide="log-in"></i> Check-in</span><strong id="t-in"></strong><small data-en="from">a partir de</small></div>
+        <div class="time-box"><span><i data-lucide="log-out"></i> Check-out</span><strong id="t-out"></strong><small data-en="until">até</small></div>
+      </div>
+
+      <ol class="journey" id="journey-arrival">
+        <li class="j-step" data-step="1">
+          <button class="j-check" aria-label="Marcar etapa como feita" data-en-aria-label="Mark step as done"><i data-lucide="check"></i></button>
+          <div class="j-body">
+            <h3 data-en="Tell us when you’ll arrive">Avise que horas você chega</h3>
+            <p data-en="So we can arrange the key handover and nobody is left waiting.">Assim combinamos a entrega das chaves e ninguém fica esperando.</p>
+            <div class="eta-form">
+              <label for="eta-time" data-en="I’ll arrive around">Chego por volta de</label>
+              <input type="time" id="eta-time" value="15:00">
+              <a href="#" class="btn btn-whats" id="eta-send" target="_blank" rel="noopener"><i data-lucide="send"></i> <span data-en="Send on WhatsApp">Enviar no WhatsApp</span></a>
+            </div>
+          </div>
+        </li>
+        <li class="j-step" data-step="2">
+          <button class="j-check" aria-label="Marcar etapa como feita" data-en-aria-label="Mark step as done"><i data-lucide="check"></i></button>
+          <div class="j-body">
+            <h3 data-en="Go to Rua Tavares Bastos, 72">Vá até a Rua Tavares Bastos, 72</h3>
+            <p data-en="By Uber or 99, ask to be dropped at the door of number 72. By metro, the closest stations are &lt;strong&gt;Catete&lt;/strong&gt; and &lt;strong&gt;Largo do Machado&lt;/strong&gt;.">De Uber ou 99, peça a corrida até a porta do número 72. De metrô, as estações mais próximas são <strong>Catete</strong> e <strong>Largo do Machado</strong>.</p>
+            <div class="gps-row small" id="gps-row-2"></div>
+          </div>
+        </li>
+        <li class="j-step" data-step="3">
+          <button class="j-check" aria-label="Marcar etapa como feita" data-en-aria-label="Mark step as done"><i data-lucide="check"></i></button>
+          <div class="j-body">
+            <h3 data-en="Meet us at the building door">Encontre a gente na porta do prédio</h3>
+            <p id="txt-entrega"></p>
+            <a href="#" class="btn btn-outline" id="arrived-send" target="_blank" rel="noopener"><i data-lucide="hand"></i> <span data-en="I’m at the door!">Cheguei na porta!</span></a>
+          </div>
+        </li>
+        <li class="j-step" data-step="4">
+          <button class="j-check" aria-label="Marcar etapa como feita" data-en-aria-label="Mark step as done"><i data-lucide="check"></i></button>
+          <div class="j-body">
+            <h3 data-en="Go up to the 2nd floor — Apt 202">Suba até o 2º andar — Ap 202</h3>
+            <p data-en="You made it! Drop your bags, connect to the &lt;a href=&quot;#wifi&quot;&gt;Wi-Fi&lt;/a&gt; and enjoy Rio. 🌴">Pronto, você chegou! Deixe as malas, conecte no <a href="#wifi">Wi-Fi</a> e aproveite o Rio. 🌴</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ========== MANUAIS ========== -->
+    <section class="section" id="manuais">
+      <div class="section-head">
+        <span class="eyebrow" data-en="How to use">Como usar</span>
+        <h2 data-en="Appliance guides">Manuais dos aparelhos</h2>
+        <p data-en="Pick an appliance to see the steps.">Escolha o aparelho para ver o passo a passo.</p>
+      </div>
+      <div id="manuais-root"></div>
+    </section>
+
+    <!-- ========== FOTOS / AMBIENTES ========== -->
+    <section class="section" id="fotos">
+      <div class="section-head">
+        <span class="eyebrow" data-en="The apartment">O apartamento</span>
+        <h2 data-en="Rooms">Ambientes</h2>
+        <p data-en="Tap the photos to see them full screen.">Toque nas fotos para ver em tela cheia.</p>
+      </div>
+      <div class="rooms" id="rooms-root"></div>
+    </section>
+
+    <!-- ========== REGRAS ========== -->
+    <section class="section" id="regras">
+      <div class="section-head">
+        <span class="eyebrow" data-en="Good neighbours">Boa convivência</span>
+        <h2 data-en="House rules">Regras da casa</h2>
+      </div>
+      <div class="rules" id="rules-root"></div>
+    </section>
+
+    <!-- ========== REGIÃO ========== -->
+    <section class="section" id="regiao">
+      <div class="section-head">
+        <span class="eyebrow">Explore</span>
+        <h2 data-en="Catete tips">Dicas do Catete</h2>
+        <p data-en="One of Rio’s most central neighbourhoods: metro at the door, history and Flamengo Park next door. Tap &lt;strong&gt;Route&lt;/strong&gt; for walking directions from the apartment.">Um dos bairros mais centrais do Rio: metrô na porta, história e o Aterro do Flamengo ao lado. Toque em <strong>Rota</strong> para abrir o caminho saindo do apê.</p>
+      </div>
+
+      <div class="map-frame">
+        <iframe id="map-iframe" title="Mapa do apartamento" data-en-title="Apartment map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <div class="filter-chips" role="tablist" id="place-filters">
+        <button class="fchip active" data-cat="todos" data-en="All">Tudo</button>
+        <button class="fchip" data-cat="passeios" data-en="🏛️ Sights">🏛️ Passeios</button>
+        <button class="fchip" data-cat="comer" data-en="🍽️ Food">🍽️ Comer</button>
+        <button class="fchip" data-cat="servicos" data-en="🛒 Market &amp; Pharmacy">🛒 Mercado & Farmácia</button>
+        <button class="fchip" data-cat="transporte" data-en="🚇 Transport">🚇 Transporte</button>
+      </div>
+      <div class="places" id="places-root"></div>
+    </section>
+
+    <!-- ========== CHECK-OUT ========== -->
+    <section class="section" id="saida">
+      <div class="section-head">
+        <span class="eyebrow" data-en="Before you leave">Antes de partir</span>
+        <h2><span data-en="Check-out by">Check-out até</span> <span id="t-out-2"></span></h2>
+        <p data-en="Tick the items as you go. When you’re done, let us know with one tap.">Marque os itens conforme for fazendo. Quando terminar, avise a gente com um toque.</p>
+      </div>
+
+      <div class="checkout-card">
+        <div class="progress"><div class="progress-bar" id="co-bar"></div></div>
+        <div class="progress-label" id="co-label"></div>
+        <ul class="co-list" id="co-root"></ul>
+        <a href="#" class="btn btn-whats btn-block" id="co-send" target="_blank" rel="noopener"><i data-lucide="key-round"></i> Combinar devolução das chaves</a>
+      </div>
+
+      <div class="review-card">
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <h3 data-en="Enjoyed your stay?">Gostou da estadia?</h3>
+        <p data-en="A &lt;strong&gt;5-star review on Airbnb&lt;/strong&gt; means a lot to independent hosts like us. If something wasn’t perfect, tell us on WhatsApp and we’ll fix it!">Uma avaliação <strong>5 estrelas no Airbnb</strong> ajuda muito a gente, que é anfitrião independente. Se algo não foi perfeito, conte pra gente no WhatsApp que resolvemos!</p>
+        <a href="#" class="btn btn-airbnb" id="airbnb-link" target="_blank" rel="noopener"><i data-lucide="award"></i> <span data-en="Review on Airbnb">Avaliar no Airbnb</span></a>
+      </div>
+    </section>
+
+    <!-- ========== AJUDA ========== -->
+    <section class="section" id="ajuda">
+      <div class="section-head">
+        <span class="eyebrow" data-en="Need anything?">Precisa de algo?</span>
+        <h2 data-en="Help &amp; emergencies">Ajuda & emergências</h2>
+      </div>
+
+      <div class="host-card">
+        <div class="host-avatar">🌴</div>
+        <div>
+          <h3 id="host-names"></h3>
+          <p data-en="Your hosts in Catete. Message us any time!">Seus anfitriões no Catete. Chame a qualquer momento!</p>
+        </div>
+        <a href="#" class="btn btn-whats btn-block" id="host-whats" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> <span id="host-phone"></span></a>
+      </div>
+
+      <div class="sos-grid">
+        <a href="tel:192" class="sos"><i data-lucide="ambulance"></i><strong>192</strong><span>SAMU</span></a>
+        <a href="tel:190" class="sos"><i data-lucide="shield-alert"></i><strong>190</strong><span data-en="Police">Polícia</span></a>
+        <a href="tel:193" class="sos"><i data-lucide="flame"></i><strong>193</strong><span data-en="Fire dept.">Bombeiros</span></a>
+      </div>
+
+      <footer class="footer"><span data-en="Made with love for your stay in Rio">Feito com carinho para a sua estadia no Rio</span> · <span id="year"></span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Dock de navegação -->
+  <nav class="dock" aria-label="Navegação" data-en-aria-label="Navigation">
+    <a href="#chegada" class="dock-btn" data-sec="chegada"><i data-lucide="key-round"></i><span data-en="Arrival">Chegada</span></a>
+    <a href="#manuais" class="dock-btn" data-sec="manuais"><i data-lucide="sliders-horizontal"></i><span data-en="Guides">Manuais</span></a>
+    <a href="#regiao" class="dock-btn" data-sec="regiao"><i data-lucide="compass"></i><span data-en="Area">Região</span></a>
+    <a href="#saida" class="dock-btn" data-sec="saida"><i data-lucide="log-out"></i><span data-en="Leaving">Saída</span></a>
+    <a href="#ajuda" class="dock-btn" data-sec="ajuda"><i data-lucide="life-buoy"></i><span data-en="Help">Ajuda</span></a>
+  </nav>
+
+  <!-- Lightbox de fotos -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" aria-label="Fechar" data-en-aria-label="Close"><i data-lucide="x"></i></button>
+    <button class="lb-nav lb-prev" aria-label="Anterior" data-en-aria-label="Previous"><i data-lucide="chevron-left"></i></button>
+    <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+    <button class="lb-nav lb-next" aria-label="Próxima" data-en-aria-label="Next"><i data-lucide="chevron-right"></i></button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
