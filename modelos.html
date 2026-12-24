@@ -82,7 +82,7 @@
     </article>
   </main>
 
-  <footer>As fotos do apartamento entram quando forem tiradas.</footer>
+  <footer>As fotos do apartamento entram quando forem tiradas. O nome “Ana” é só um exemplo: cada hóspede recebe um link com o próprio nome.</footer>
   <script>
     // Troca o idioma das três telas de uma vez
     document.querySelectorAll(".langs button").forEach((b) => b.addEventListener("click", () => {
@@ -90,13 +90,13 @@
       document.querySelectorAll(".langs button").forEach((x) => x.classList.toggle("on", x === b));
       document.querySelectorAll(".screen iframe, a.open").forEach((el) => {
         const attr = el.tagName === "IFRAME" ? "src" : "href";
-        el.setAttribute(attr, el.getAttribute(attr).split("?")[0] + "?lang=" + lang);
+        el.setAttribute(attr, el.getAttribute(attr).split("?")[0] + "?hospede=Ana&lang=" + lang);
       });
     }));
     // Abre sempre em português, mesmo que um teste anterior tenha salvo inglês no aparelho
     document.querySelectorAll(".screen iframe, a.open").forEach((el) => {
       const attr = el.tagName === "IFRAME" ? "src" : "href";
-      el.setAttribute(attr, el.getAttribute(attr) + "?lang=pt");
+      el.setAttribute(attr, el.getAttribute(attr) + "?hospede=Ana&lang=pt");
     });
   </script>
 </body>
