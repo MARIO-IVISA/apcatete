@@ -54,13 +54,13 @@ window.GUIA = {
     {
       id: "tv",
       icone: "tv",
-      titulo: "TV Samsung & Fun Play",
-      resumo: "Canais ao vivo, filmes e séries pelo app Fun Play, direto na Smart TV.",
+      titulo: "TV Samsung",
+      resumo: "Canais ao vivo, filmes e séries pelo app de TV já instalado na Smart TV.",
       // Cada passo: [título, texto, foto opcional]
       passos: [
         ["Ligue a TV", "Use o controle da Samsung. Na tela inicial, desça com as setas até a última fileira, <strong>Meus aplicativos</strong>.", "img/fotos/tv-1.jpg"],
-        ["Abra o Fun Play", "É o ícone azul <strong>Fun Play</strong>, o segundo da fileira. Selecione e aperte o botão do meio do controle (OK).", "img/fotos/tv-2.jpg"],
-        ["Escolha e assista", "O app já está configurado: <strong>TV ao vivo</strong>, <strong>Filmes</strong> e <strong>Séries</strong>. Para voltar, use a tecla ↩ do controle.", "img/fotos/tv-3.jpg"],
+        ["Abra o app de TV", "É o <strong>primeiro ícone</strong> da fileira: <strong>preto, com o desenho de uma TV</strong>. Selecione e aperte o botão do meio do controle (OK).", "img/fotos/tv-2.jpg"],
+        ["Escolha e assista", "O app abre com o nome <strong>sintonia</strong> e já está configurado: <strong>TV ao vivo</strong>, <strong>Filmes</strong> e <strong>Séries</strong>. Para voltar, use a tecla ↩ do controle.", "img/fotos/tv-3.jpg"],
       ],
       dica: "Na mesma tela também tem <strong>Netflix</strong>, <strong>YouTube</strong> e outros apps para entrar com a sua conta. Só lembre de sair da conta antes do check-out.",
     },
@@ -68,7 +68,7 @@ window.GUIA = {
 
   /* Ambientes. Fotos em img/fotos/. Se "fotos" ficar vazio, aparece um cartão "Fotos em breve". */
   ambientes: [
-    { titulo: "Sala", icone: "sofa", itens: ["🛋️ Sofá", "📺 Smart TV Samsung (Fun Play)", "📶 Wi-Fi"],
+    { titulo: "Sala", icone: "sofa", itens: ["🛋️ Sofá", "📺 Smart TV Samsung (canais, filmes e séries)", "📶 Wi-Fi"],
       fotos: [{ src: "img/fotos/sala-1.jpg" }, { src: "img/fotos/sala-2.jpg" }, { src: "img/fotos/sala-3.jpg" }, { src: "img/fotos/sala-4.jpg" }] },
     { titulo: "Quarto", icone: "bed-double", itens: ["🛏️ Cama de casal", "🚪 Armários embutidos", "🌀 Ventilador de teto", "🧺 Roupa de cama e banho"],
       fotos: [{ src: "img/fotos/quarto-1.jpg" }, { src: "img/fotos/quarto-2.jpg" }, { src: "img/fotos/quarto-3.jpg" }, { src: "img/fotos/quarto-4.jpg" }, { src: "img/fotos/quarto-5.jpg" }, { src: "img/fotos/quarto-6.jpg" }] },
@@ -134,19 +134,19 @@ window.GUIA = {
 
     manuais: [
       {
-        titulo: "Samsung TV & Fun Play",
-        resumo: "Live channels, movies and series on the Fun Play app, right on the Smart TV.",
+        titulo: "Samsung TV",
+        resumo: "Live channels, movies and series on the TV app already installed on the Smart TV.",
         passos: [
           ["Turn on the TV", "Use the Samsung remote. On the home screen, go down with the arrows to the last row, <strong>Meus aplicativos</strong> (My apps).", "img/fotos/tv-1.jpg"],
-          ["Open Fun Play", "It's the blue <strong>Fun Play</strong> icon, the second one in the row. Select it and press the middle button of the remote (OK).", "img/fotos/tv-2.jpg"],
-          ["Pick something and watch", "The app is all set up: <strong>TV ao vivo</strong> (live TV), <strong>Filmes</strong> (movies) and <strong>Séries</strong> (series). To go back, use the ↩ key on the remote.", "img/fotos/tv-3.jpg"],
+          ["Open the TV app", "It's the <strong>first icon</strong> in the row: <strong>black, with a drawing of a TV</strong>. Select it and press the middle button of the remote (OK).", "img/fotos/tv-2.jpg"],
+          ["Pick something and watch", "The app opens with the name <strong>sintonia</strong> and is all set up: <strong>TV ao vivo</strong> (live TV), <strong>Filmes</strong> (movies) and <strong>Séries</strong> (series). To go back, use the ↩ key on the remote.", "img/fotos/tv-3.jpg"],
         ],
         dica: "The same screen also has <strong>Netflix</strong>, <strong>YouTube</strong> and other apps you can sign in to with your own account. Just remember to sign out before check-out.",
       },
     ],
 
     ambientes: [
-      { titulo: "Living room", itens: ["🛋️ Sofa", "📺 Samsung Smart TV (Fun Play)", "📶 Wi-Fi"] },
+      { titulo: "Living room", itens: ["🛋️ Sofa", "📺 Samsung Smart TV (channels, movies and series)", "📶 Wi-Fi"] },
       { titulo: "Bedroom", itens: ["🛏️ Double bed", "🚪 Built-in wardrobes", "🌀 Ceiling fan", "🧺 Bed linen and towels"] },
       { titulo: "Kitchen", itens: ["🔥 Stove with oven", "❄️ Fridge", "📦 Microwave", "🍳 Pots and utensils", "☕ Dishes and glasses"] },
       { titulo: "Bathroom", itens: ["🚿 Shower", "🧴 Towels"] },
