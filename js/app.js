@@ -231,8 +231,8 @@
             </ul>
           </div>` : ""}
         <ol class="steps">
-          ${(m.passos || []).map(([t, d], i) => `
-            <li><span class="step-n">${i + 1}</span><div><h4>${esc(t)}</h4><p>${d}</p></div></li>`).join("")}
+          ${(m.passos || []).map(([t, d, img], i) => `
+            <li><span class="step-n">${i + 1}</span><div><h4>${esc(t)}</h4><p>${d}</p>${img ? `<img class="step-img" src="${esc(img)}" alt="${esc(t)}" loading="lazy" data-zoom>` : ""}</div></li>`).join("")}
         </ol>
         ${m.dica ? `<div class="tip"><i data-lucide="lightbulb"></i><div>${m.dica}</div></div>` : ""}
       </article>`;
@@ -320,9 +320,15 @@
     return `
       <details class="rule" ${i === 0 ? "open" : ""}>
         <summary><span class="rule-ico">${esc(r.icone)}</span><span>${esc(r.titulo)}</span><i data-lucide="chevron-down"></i></summary>
-        <div class="rule-body">${empty ? `<span class="is-missing">PREENCHER em config.js</span>` : r.texto}</div>
+        <div class="rule-body">${empty ? `<span class="is-missing">PREENCHER em config.js</span>` : r.texto}${r.foto ? `<img class="rule-img" src="${esc(r.foto)}" alt="${esc(r.titulo)}" loading="lazy" data-zoom>` : ""}</div>
       </details>`;
   }).join("");
+
+  // Fotos dos manuais e das regras abrem em tela cheia
+  document.addEventListener("click", (e) => {
+    const im = e.target.closest("img[data-zoom]");
+    if (im && window.Fotos) Fotos.open([{ src: im.getAttribute("src"), cap: im.alt }], 0);
+  });
 
   /* ---------- Região ---------- */
   $("#map-iframe").src = `https://www.google.com/maps?q=${q}&z=16&output=embed`;

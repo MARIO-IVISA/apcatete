@@ -320,6 +320,8 @@ body:has(.host-panel:not([hidden])) .is-missing { color: #d23c2c !important; fon
 .photo-soon svg { width: 30px; height: 30px; opacity: .8; }
 .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 4px; scrollbar-width: none; }
 .gallery::-webkit-scrollbar { display: none; }
+.step-img { display: block; width: 100%; max-width: 440px; margin-top: 10px; border-radius: 12px; cursor: zoom-in; box-shadow: var(--shadow); }
+.rule-img { display: block; width: 100%; max-width: 260px; margin-top: 12px; border-radius: 12px; cursor: zoom-in; }
 .g-item { position: relative; flex: 0 0 72%; aspect-ratio: 3 / 4; scroll-snap-align: start; padding: 0; }
 .g-item:only-child { flex-basis: 100%; aspect-ratio: 4 / 5; }
 @media (min-width: 700px) { .g-item { flex-basis: 32%; } .g-item:only-child { flex-basis: 50%; } }

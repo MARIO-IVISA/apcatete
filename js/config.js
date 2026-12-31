@@ -54,28 +54,21 @@ window.GUIA = {
     {
       id: "tv",
       icone: "tv",
-      titulo: "TV & Fire Plus",
-      confirmar: true,
-      resumo: "Canais ao vivo, filmes e séries pelo app Fire Plus na TV Box.",
-      imagem: "img/controle-tvbox.png",
-      botoes: [
-        ["⏻", "Power (vermelho): liga a TV Box. A TV liga no controle dela."],
-        ["⌂", "Home: volta para a tela inicial dos apps."],
-        ["OK", "Setas + OK: navegue pelo catálogo e dê play."],
-        ["↩", "Voltar: retorna ao menu ou canal anterior."],
-      ],
+      titulo: "TV Samsung & Fun Play",
+      resumo: "Canais ao vivo, filmes e séries pelo app Fun Play, direto na Smart TV.",
+      // Cada passo: [título, texto, foto opcional]
       passos: [
-        ["Ligue a TV e a TV Box", "Ligue a TV no controle dela e aperte o botão vermelho do controle preto da TV Box."],
-        ["Abra o Fire Plus", "Na tela inicial, selecione o ícone com a chama do <strong>Fire Plus</strong> e aperte <strong>OK</strong>."],
-        ["Escolha e assista", "O app já está logado: canais ao vivo, filmes e séries. É só dar play!"],
+        ["Ligue a TV", "Use o controle da Samsung. Na tela inicial, desça com as setas até a última fileira, <strong>Meus aplicativos</strong>.", "img/fotos/tv-1.jpg"],
+        ["Abra o Fun Play", "É o ícone azul <strong>Fun Play</strong>, o segundo da fileira. Selecione e aperte o botão do meio do controle (OK).", "img/fotos/tv-2.jpg"],
+        ["Escolha e assista", "O app já está configurado: <strong>TV ao vivo</strong>, <strong>Filmes</strong> e <strong>Séries</strong>. Para voltar, use a tecla ↩ do controle.", "img/fotos/tv-3.jpg"],
       ],
-      dica: "Tela azul ou “Sem sinal”? Aperte <strong>Source / Entrada</strong> no controle da TV e escolha <strong>HDMI 1</strong>.",
+      dica: "Na mesma tela também tem <strong>Netflix</strong>, <strong>YouTube</strong> e outros apps para entrar com a sua conta. Só lembre de sair da conta antes do check-out.",
     },
   ],
 
   /* Ambientes. Fotos em img/fotos/. Se "fotos" ficar vazio, aparece um cartão "Fotos em breve". */
   ambientes: [
-    { titulo: "Sala", icone: "sofa", itens: ["🛋️ Sofá", "📺 TV + TV Box (Fire Plus)", "📶 Wi-Fi"],
+    { titulo: "Sala", icone: "sofa", itens: ["🛋️ Sofá", "📺 Smart TV Samsung (Fun Play)", "📶 Wi-Fi"],
       fotos: [{ src: "img/fotos/sala-1.jpg" }, { src: "img/fotos/sala-2.jpg" }, { src: "img/fotos/sala-3.jpg" }, { src: "img/fotos/sala-4.jpg" }] },
     { titulo: "Quarto", icone: "bed-double", itens: ["🛏️ Cama de casal", "🚪 Armários embutidos", "🌀 Ventilador de teto", "🧺 Roupa de cama e banho"],
       fotos: [{ src: "img/fotos/quarto-1.jpg" }, { src: "img/fotos/quarto-2.jpg" }, { src: "img/fotos/quarto-3.jpg" }, { src: "img/fotos/quarto-4.jpg" }, { src: "img/fotos/quarto-5.jpg" }, { src: "img/fotos/quarto-6.jpg" }] },
@@ -92,7 +85,8 @@ window.GUIA = {
     { icone: "🚭", titulo: "Proibido fumar dentro do apartamento", texto: "Vale para cigarro, charuto, narguilé e pods." },
     { icone: "🔑", titulo: "Cuide bem das chaves", texto: "Tranque a porta ao sair. Se perder a chave ou ficar trancado do lado de fora, fale com a gente na hora pelo WhatsApp." },
     { icone: "🛵", titulo: "Delivery e entregas", texto: "Como não há portaria, desça até a porta do prédio para receber o pedido. Nos apps, use: <strong>Rua Tavares Bastos, 72 — Ap 203, Catete</strong>." },
-    { icone: "🗑️", titulo: "Lixo", texto: null }, // ex.: "Lixeira no térreo, ao lado da escada."
+    { icone: "🗑️", titulo: "Lixo", foto: "img/fotos/lixo-1.jpg",
+      texto: "Saindo do apartamento, <strong>desça a escada</strong>: a lixeira é a portinhola de metal na parede. Jogue o lixo ensacado direto nela. Garrafas e recicláveis vão na cesta. Não deixe sacos nem restos de comida na escada." },
   ],
 
   /* Lugares por perto. "destino" vai para o Google Maps (rota a pé saindo do apê). */
@@ -118,7 +112,7 @@ window.GUIA = {
     { titulo: "Luzes e aparelhos desligados", texto: "Apague as luzes e desligue TV, ventilador e ar-condicionado." },
     { titulo: "Janelas fechadas", texto: "Confira as janelas da sala e do quarto." },
     { titulo: "Louça e geladeira", texto: "Deixe a louça na pia ou lavada e retire alimentos perecíveis." },
-    { titulo: "Lixo descartado", texto: "Leve os sacos de lixo ao local de descarte do prédio." },
+    { titulo: "Lixo descartado", texto: "Jogue os sacos na lixeira da escada, descendo do apartamento." },
     { titulo: "Devolução das chaves", texto: "Entregue as chaves para a gente no horário combinado." },
   ],
 
@@ -140,25 +134,19 @@ window.GUIA = {
 
     manuais: [
       {
-        titulo: "TV & Fire Plus",
-        resumo: "Live channels, movies and series on the Fire Plus app, on the TV Box.",
-        botoes: [
-          ["⏻", "Power (red): turns on the TV Box. Turn the TV on with its own remote."],
-          ["⌂", "Home: back to the apps home screen."],
-          ["OK", "Arrows + OK: browse the catalogue and press play."],
-          ["↩", "Back: returns to the previous menu or channel."],
-        ],
+        titulo: "Samsung TV & Fun Play",
+        resumo: "Live channels, movies and series on the Fun Play app, right on the Smart TV.",
         passos: [
-          ["Turn on the TV and the TV Box", "Turn the TV on with its remote, then press the red button on the black TV Box remote."],
-          ["Open Fire Plus", "On the home screen, select the <strong>Fire Plus</strong> flame icon and press <strong>OK</strong>."],
-          ["Pick something and watch", "The app is already logged in: live channels, movies and series. Just press play!"],
+          ["Turn on the TV", "Use the Samsung remote. On the home screen, go down with the arrows to the last row, <strong>Meus aplicativos</strong> (My apps).", "img/fotos/tv-1.jpg"],
+          ["Open Fun Play", "It's the blue <strong>Fun Play</strong> icon, the second one in the row. Select it and press the middle button of the remote (OK).", "img/fotos/tv-2.jpg"],
+          ["Pick something and watch", "The app is all set up: <strong>TV ao vivo</strong> (live TV), <strong>Filmes</strong> (movies) and <strong>Séries</strong> (series). To go back, use the ↩ key on the remote.", "img/fotos/tv-3.jpg"],
         ],
-        dica: "Blue screen or “No signal”? Press <strong>Source / Input</strong> on the TV remote and choose <strong>HDMI 1</strong>.",
+        dica: "The same screen also has <strong>Netflix</strong>, <strong>YouTube</strong> and other apps you can sign in to with your own account. Just remember to sign out before check-out.",
       },
     ],
 
     ambientes: [
-      { titulo: "Living room", itens: ["🛋️ Sofa", "📺 TV + TV Box (Fire Plus)", "📶 Wi-Fi"] },
+      { titulo: "Living room", itens: ["🛋️ Sofa", "📺 Samsung Smart TV (Fun Play)", "📶 Wi-Fi"] },
       { titulo: "Bedroom", itens: ["🛏️ Double bed", "🚪 Built-in wardrobes", "🌀 Ceiling fan", "🧺 Bed linen and towels"] },
       { titulo: "Kitchen", itens: ["🔥 Stove with oven", "❄️ Fridge", "📦 Microwave", "🍳 Pots and utensils", "☕ Dishes and glasses"] },
       { titulo: "Bathroom", itens: ["🚿 Shower", "🧴 Towels"] },
@@ -170,7 +158,7 @@ window.GUIA = {
       { titulo: "No smoking inside the apartment", texto: "This includes cigarettes, cigars, hookah and vapes." },
       { titulo: "Take good care of the keys", texto: "Lock the door when you leave. If you lose the key or get locked out, message us on WhatsApp right away." },
       { titulo: "Delivery", texto: "There is no front desk, so go down to the building door to collect your order. In the apps, use: <strong>Rua Tavares Bastos, 72 — Apt 203, Catete</strong>." },
-      { titulo: "Trash", texto: null }, // ex.: "Trash bins on the ground floor, next to the stairs."
+      { titulo: "Trash", texto: "When you leave the apartment, <strong>go down the stairs</strong>: the trash chute is the small metal door on the wall. Put your bagged trash straight into it. Bottles and recyclables go in the basket. Please don't leave bags or food scraps on the stairs." },
     ],
 
     lugares: [
@@ -195,7 +183,7 @@ window.GUIA = {
       { titulo: "Lights and appliances off", texto: "Turn off the lights, TV, fan and air conditioning." },
       { titulo: "Windows closed", texto: "Check the living room and bedroom windows." },
       { titulo: "Dishes and fridge", texto: "Leave the dishes in the sink or washed, and take out perishable food." },
-      { titulo: "Trash out", texto: "Take the trash bags to the building's disposal area." },
+      { titulo: "Trash out", texto: "Put the bags in the trash chute on the stairs, going down from the apartment." },
       { titulo: "Return the keys", texto: "Hand the keys back to us at the agreed time." },
     ],
 

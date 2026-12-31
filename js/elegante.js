@@ -83,7 +83,7 @@
       <div class="manual-body">
         ${mn.imagem ? `<img src="${esc(mn.imagem)}" alt="" loading="lazy">` : ""}
         ${(mn.botoes || []).length ? `<ul class="keys">${mn.botoes.map(([k, t]) => `<li><kbd>${esc(k)}</kbd><span>${esc(t)}</span></li>`).join("")}</ul>` : ""}
-        <ol class="msteps">${(mn.passos || []).map(([t, d]) => `<li><h4>${esc(t)}</h4><p>${d}</p></li>`).join("")}</ol>
+        <ol class="msteps">${(mn.passos || []).map(([t, d, img]) => `<li><h4>${esc(t)}</h4><p>${d}</p>${img ? `<img class="step-img" src="${esc(img)}" alt="${esc(t)}" loading="lazy" data-zoom>` : ""}</li>`).join("")}</ol>
         ${mn.dica ? `<div class="mtip">${mn.dica}</div>` : ""}
       </div>
     </details>`).join("");
@@ -121,7 +121,11 @@
 
   /* ---------- Etiqueta ---------- */
   $("#rules").innerHTML = G.regras.filter((r) => !missing(r.texto)).map((r) => `
-    <div class="fade"><span class="r-ico">${esc(r.icone)}</span><dt>${esc(r.titulo)}</dt><dd>${r.texto}</dd></div>`).join("");
+    <div class="fade"><span class="r-ico">${esc(r.icone)}</span><dt>${esc(r.titulo)}</dt><dd>${r.texto}${r.foto ? `<img class="rule-img" src="${esc(r.foto)}" alt="${esc(r.titulo)}" loading="lazy" data-zoom>` : ""}</dd></div>`).join("");
+  document.addEventListener("click", (e) => {
+    const im = e.target.closest("img[data-zoom]");
+    if (im) Fotos.open([{ src: im.getAttribute("src"), cap: im.alt }], 0);
+  });
 
   /* ---------- Partida ---------- */
   const done = new Set(store.get("checkout", []));

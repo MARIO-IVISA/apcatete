@@ -111,7 +111,7 @@
       <div class="manual-body">
         ${m.imagem ? `<img src="${esc(m.imagem)}" alt="" loading="lazy">` : ""}
         ${(m.botoes || []).length ? `<ul class="keys">${m.botoes.map(([k, t]) => `<li><kbd>${esc(k)}</kbd><span>${esc(t)}</span></li>`).join("")}</ul>` : ""}
-        <ol class="msteps">${(m.passos || []).map(([t, d]) => `<li><h4>${esc(t)}</h4><p>${d}</p></li>`).join("")}</ol>
+        <ol class="msteps">${(m.passos || []).map(([t, d, img]) => `<li><h4>${esc(t)}</h4><p>${d}</p>${img ? `<img class="step-img" src="${esc(img)}" alt="${esc(t)}" loading="lazy" data-zoom>` : ""}</li>`).join("")}</ol>
         ${m.dica ? `<div class="mtip">💡 ${m.dica}</div>` : ""}
       </div>
     </details>`).join("");
@@ -155,11 +155,17 @@
       <i data-lucide="arrow-up-right"></i>
     </a>`).join("");
 
+  // Fotos dos manuais e das regras abrem em tela cheia
+  document.addEventListener("click", (e) => {
+    const im = e.target.closest("img[data-zoom]");
+    if (im) Fotos.open([{ src: im.getAttribute("src"), cap: im.alt }], 0);
+  });
+
   // Combinados
   $("#deals").innerHTML = G.regras.filter((r) => !missing(r.texto)).map((r, i) => `
     <li class="deal ${i === 0 ? "open" : ""}">
       <button aria-expanded="${i === 0}"><span class="d-emoji">${esc(r.icone)}</span><span class="d-title">${esc(r.titulo)}</span><i data-lucide="chevron-down" class="d-arrow"></i></button>
-      <div class="d-body"><div><p>${r.texto}</p></div></div>
+      <div class="d-body"><div><p>${r.texto}</p>${r.foto ? `<img class="rule-img" src="${esc(r.foto)}" alt="${esc(r.titulo)}" loading="lazy" data-zoom>` : ""}</div></div>
     </li>`).join("");
   $$(".deal button").forEach((b) => b.addEventListener("click", () => {
     const li = b.parentElement, open = !li.classList.contains("open");

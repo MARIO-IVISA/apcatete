@@ -147,6 +147,9 @@ em { font-style: italic; }
 .msteps p { color: var(--muted); font-size: .92rem; }
 .mtip { margin-top: 18px; padding: 14px 18px; border-left: 2px solid var(--gold); background: var(--paper-2); font-size: .92rem; }
 .gallery-soon { margin-top: 36px; }
+.manual-body .step-img, .step-img { display: block; width: 100%; max-width: 460px; margin-top: 12px; border-radius: 6px; cursor: zoom-in; }
+.manual-body .step-img { float: none; margin: 12px 0 0; padding: 0; background: none; grid-column: 2; height: auto; }
+.rule-img { display: block; width: 100%; max-width: 240px; margin-top: 12px; border-radius: 6px; cursor: zoom-in; }
 /* Ambientes com fotos */
 .gallery { margin-top: 44px; }
 .gallery-k { font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }

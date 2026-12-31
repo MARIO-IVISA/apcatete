@@ -216,6 +216,9 @@ svg.lucide { width: 18px; height: 18px; flex-shrink: 0; }
 .msteps h4 { font-size: 1rem; }
 .msteps p { font-size: .9rem; color: var(--muted); }
 .mtip { margin-top: 18px; padding: 14px 16px; border-radius: 18px; background: var(--lime); font-size: .9rem; }
+.manual-body .step-img, .step-img { display: block; width: 100%; max-width: 460px; margin-top: 12px; border-radius: 16px; border: 2px solid var(--ink); cursor: zoom-in; }
+.manual-body .step-img { float: none; margin: 12px 0 0; padding: 0; background: none; grid-column: 2; height: auto; }
+.rule-img { display: block; width: 100%; max-width: 260px; margin-top: 14px; border-radius: 16px; cursor: zoom-in; }
 /* Ambientes com fotos */
 .rooms { display: grid; gap: 46px; margin-top: 56px; }
 .room header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 3px solid var(--ink); }
