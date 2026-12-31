@@ -18,7 +18,7 @@ window.GUIA = {
 
   endereco: {
     rua: "Rua Tavares Bastos, 72",
-    complemento: "Apartamento 202",
+    complemento: "Apartamento 203",
     andar: "2º andar",
     bairro: "Catete",
     cidade: "Rio de Janeiro — RJ",
@@ -38,8 +38,8 @@ window.GUIA = {
   },
 
   wifi: {
-    rede: null,   // ex.: "Mario_Catete"
-    senha: null,  // ex.: "minhasenha123"
+    rede: "Ap203",
+    senha: "Tavares72203",
   },
 
   /* Chegada: não há portaria. As chaves são entregues e recolhidas pessoalmente. */
@@ -73,19 +73,25 @@ window.GUIA = {
     },
   ],
 
-  /* Ambientes. Enquanto "fotos" estiver vazio, aparece um cartão "Fotos em breve". */
+  /* Ambientes. Fotos em img/fotos/. Se "fotos" ficar vazio, aparece um cartão "Fotos em breve". */
   ambientes: [
-    { titulo: "Sala", icone: "sofa", itens: ["📺 TV + TV Box (Fire Plus)", "📶 Wi-Fi"], fotos: [] },
-    { titulo: "Quarto", icone: "bed-double", itens: ["🛏️ Cama de casal", "🧺 Roupa de cama e banho"], fotos: [] },
-    { titulo: "Cozinha", icone: "cooking-pot", itens: ["🍳 Panelas e utensílios", "☕ Louças e copos"], fotos: [] },
-    { titulo: "Banheiro", icone: "shower-head", itens: ["🧴 Toalhas"], fotos: [] },
+    { titulo: "Sala", icone: "sofa", itens: ["🛋️ Sofá", "📺 TV + TV Box (Fire Plus)", "📶 Wi-Fi"],
+      fotos: [{ src: "img/fotos/sala-1.jpg" }, { src: "img/fotos/sala-2.jpg" }, { src: "img/fotos/sala-3.jpg" }, { src: "img/fotos/sala-4.jpg" }] },
+    { titulo: "Quarto", icone: "bed-double", itens: ["🛏️ Cama de casal", "🚪 Armários embutidos", "🌀 Ventilador de teto", "🧺 Roupa de cama e banho"],
+      fotos: [{ src: "img/fotos/quarto-1.jpg" }, { src: "img/fotos/quarto-2.jpg" }, { src: "img/fotos/quarto-3.jpg" }, { src: "img/fotos/quarto-4.jpg" }, { src: "img/fotos/quarto-5.jpg" }, { src: "img/fotos/quarto-6.jpg" }] },
+    { titulo: "Cozinha", icone: "cooking-pot", itens: ["🔥 Fogão com forno", "❄️ Geladeira", "📦 Micro-ondas", "🍳 Panelas e utensílios", "☕ Louças e copos"],
+      fotos: [{ src: "img/fotos/cozinha-1.jpg" }, { src: "img/fotos/cozinha-2.jpg" }, { src: "img/fotos/cozinha-3.jpg" }, { src: "img/fotos/cozinha-4.jpg" }, { src: "img/fotos/cozinha-5.jpg" }] },
+    { titulo: "Banheiro", icone: "shower-head", itens: ["🚿 Box com chuveiro", "🧴 Toalhas"],
+      fotos: [{ src: "img/fotos/banheiro-1.jpg" }, { src: "img/fotos/banheiro-2.jpg" }, { src: "img/fotos/banheiro-3.jpg" }, { src: "img/fotos/banheiro-4.jpg" }] },
+    { titulo: "Área de serviço", icone: "washing-machine", itens: ["🧺 Tanque"],
+      fotos: [{ src: "img/fotos/servico-1.jpg" }] },
   ],
 
   regras: [
     { icone: "🔇", titulo: "Silêncio das 22h às 8h", texto: "O prédio é residencial. Evite música alta e barulho no fim da noite." },
     { icone: "🚭", titulo: "Proibido fumar dentro do apartamento", texto: "Vale para cigarro, charuto, narguilé e pods." },
     { icone: "🔑", titulo: "Cuide bem das chaves", texto: "Tranque a porta ao sair. Se perder a chave ou ficar trancado do lado de fora, fale com a gente na hora pelo WhatsApp." },
-    { icone: "🛵", titulo: "Delivery e entregas", texto: "Como não há portaria, desça até a porta do prédio para receber o pedido. Nos apps, use: <strong>Rua Tavares Bastos, 72 — Ap 202, Catete</strong>." },
+    { icone: "🛵", titulo: "Delivery e entregas", texto: "Como não há portaria, desça até a porta do prédio para receber o pedido. Nos apps, use: <strong>Rua Tavares Bastos, 72 — Ap 203, Catete</strong>." },
     { icone: "🗑️", titulo: "Lixo", texto: null }, // ex.: "Lixeira no térreo, ao lado da escada."
   ],
 
@@ -125,7 +131,7 @@ window.GUIA = {
      ======================================================================= */
   en: {
     nome: "Catete Apartment",
-    endereco: { complemento: "Apartment 202", andar: "2nd floor" },
+    endereco: { complemento: "Apartment 203", andar: "2nd floor" },
 
     chaves: {
       entrega: "We'll meet you at the building door at the agreed time and hand you the keys in person.",
@@ -152,17 +158,18 @@ window.GUIA = {
     ],
 
     ambientes: [
-      { titulo: "Living room", itens: ["📺 TV + TV Box (Fire Plus)", "📶 Wi-Fi"] },
-      { titulo: "Bedroom", itens: ["🛏️ Double bed", "🧺 Bed linen and towels"] },
-      { titulo: "Kitchen", itens: ["🍳 Pots and utensils", "☕ Dishes and glasses"] },
-      { titulo: "Bathroom", itens: ["🧴 Towels"] },
+      { titulo: "Living room", itens: ["🛋️ Sofa", "📺 TV + TV Box (Fire Plus)", "📶 Wi-Fi"] },
+      { titulo: "Bedroom", itens: ["🛏️ Double bed", "🚪 Built-in wardrobes", "🌀 Ceiling fan", "🧺 Bed linen and towels"] },
+      { titulo: "Kitchen", itens: ["🔥 Stove with oven", "❄️ Fridge", "📦 Microwave", "🍳 Pots and utensils", "☕ Dishes and glasses"] },
+      { titulo: "Bathroom", itens: ["🚿 Shower", "🧴 Towels"] },
+      { titulo: "Laundry area", itens: ["🧺 Laundry sink"] },
     ],
 
     regras: [
       { titulo: "Quiet hours from 10 pm to 8 am", texto: "This is a residential building. Please avoid loud music and noise late at night." },
       { titulo: "No smoking inside the apartment", texto: "This includes cigarettes, cigars, hookah and vapes." },
       { titulo: "Take good care of the keys", texto: "Lock the door when you leave. If you lose the key or get locked out, message us on WhatsApp right away." },
-      { titulo: "Delivery", texto: "There is no front desk, so go down to the building door to collect your order. In the apps, use: <strong>Rua Tavares Bastos, 72 — Apt 202, Catete</strong>." },
+      { titulo: "Delivery", texto: "There is no front desk, so go down to the building door to collect your order. In the apps, use: <strong>Rua Tavares Bastos, 72 — Apt 203, Catete</strong>." },
       { titulo: "Trash", texto: null }, // ex.: "Trash bins on the ground floor, next to the stairs."
     ],
 

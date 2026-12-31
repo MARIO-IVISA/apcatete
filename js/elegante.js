@@ -87,8 +87,21 @@
         ${mn.dica ? `<div class="mtip">${mn.dica}</div>` : ""}
       </div>
     </details>`).join("");
-  if (G.ambientes.some((a) => (a.fotos || []).length)) $("#gallery-soon").remove();
-  else $("#soon-grid").innerHTML = G.ambientes.map((a) => `<div><strong>${esc(a.titulo)}</strong><span>${T("fotografia em breve", "photos coming soon")}</span></div>`).join("");
+  const rooms = G.ambientes.filter((a) => (a.fotos || []).length);
+  if (rooms.length) {
+    $("#gallery-soon").remove();
+    const all = [];
+    $("#gallery").innerHTML = `<p class="gallery-k">${T("Os ambientes", "The rooms")}</p>` + rooms.map((a) => `
+      <section class="room fade">
+        <div class="room-head"><h3>${esc(a.titulo)}</h3><span>${a.fotos.length} ${a.fotos.length === 1 ? T("fotografia", "photograph") : T("fotografias", "photographs")}</span></div>
+        <div class="room-grid ${a.fotos.length % 2 === 0 ? "even" : ""}">${a.fotos.map((f) => {
+          const i = all.push({ src: f.src, cap: a.titulo }) - 1;
+          return `<button class="ph" data-i="${i}" aria-label="${T("Ampliar foto", "Enlarge photo")}: ${esc(a.titulo)}"><img src="${esc(f.src)}" alt="${esc(f.legenda || a.titulo)}" loading="lazy"></button>`;
+        }).join("")}</div>
+        ${(a.itens || []).length ? `<p class="room-items">${a.itens.map((t) => esc(t.replace(/^\S+\s/, ""))).join("<i>·</i>")}</p>` : ""}
+      </section>`).join("");
+    $$("#gallery .ph").forEach((b) => b.addEventListener("click", () => Fotos.open(all, +b.dataset.i)));
+  } else $("#soon-grid").innerHTML = G.ambientes.map((a) => `<div><strong>${esc(a.titulo)}</strong><span>${T("fotografia em breve", "photos coming soon")}</span></div>`).join("");
 
   /* ---------- Arredores ---------- */
   const route = (p) => p.busca

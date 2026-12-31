@@ -1,4 +1,4 @@
-/* Ap 202 — Catete · versão experiência. Usa os dados de config.js (window.GUIA). */
+/* Ap 203 — Catete · versão experiência. Usa os dados de config.js (window.GUIA). */
 (function () {
   "use strict";
 
@@ -46,14 +46,14 @@
 
   /* ================= CONTEÚDO ================= */
   $("#hero-hi").textContent = firstName ? T(`Oi, ${firstName}! Que bom ter você aqui.`, `Hi ${firstName}! So glad you're here.`) : T("Oi! Que bom ter você aqui.", "Hi! So glad you're here.");
-  document.title = firstName ? `${firstName} · ${T("Ap", "Apt")} 202 — Catete` : T("Ap 202 — Catete, Rio", "Apt 202 — Catete, Rio");
+  document.title = firstName ? `${firstName} · ${T("Ap", "Apt")} 203 — Catete` : T("Ap 203 — Catete, Rio", "Apt 203 — Catete, Rio");
   I18N.button($("#lang-toggle"));
   const keep = location.search.replace(/[?&]anfitriao(=[^&]*)?/, "").replace(/^&/, "?");
   $$('a[href="index.html"]').forEach((a) => (a.href = "index.html" + keep));
 
   // Faixas corridas (conteúdo duplicado para o loop ficar contínuo)
   const strip = (words) => { const one = words.map((w) => `<span>${esc(w)}<b>✦</b></span>`).join(""); return one + one; };
-  $("#marquee").innerHTML = strip(["Tavares Bastos 72", T("Ap 202", "Apt 202"), "Catete", "Rio de Janeiro", T("Bem-vindo(a)", "Welcome")]);
+  $("#marquee").innerHTML = strip(["Tavares Bastos 72", T("Ap 203", "Apt 203"), "Catete", "Rio de Janeiro", T("Bem-vindo(a)", "Welcome")]);
   $("#outro-marquee").innerHTML = strip([firstName ? T(`Até logo, ${firstName}`, `See you, ${firstName}`) : T("Até logo", "See you soon"), T("Volte sempre", "Come back soon")]);
 
   // Status da estadia
@@ -115,9 +115,24 @@
         ${m.dica ? `<div class="mtip">💡 ${m.dica}</div>` : ""}
       </div>
     </details>`).join("");
-  const withPhotos = G.ambientes.some((a) => (a.fotos || []).length);
-  if (withPhotos) $(".rooms-soon").remove();
-  else $("#rooms-chips").innerHTML = G.ambientes.map((a) => `<span>${esc(a.titulo)}</span>`).join("");
+  const rooms = G.ambientes.filter((a) => (a.fotos || []).length);
+  if (rooms.length) {
+    $(".rooms-soon").remove();
+    const all = [];
+    $("#rooms").innerHTML = rooms.map((a, r) => `
+      <article class="room" style="--c:var(--${["sky", "lime", "lilac", "orange"][r % 4]})">
+        <header><h3>${esc(a.titulo)}</h3><span>${a.fotos.length} ${a.fotos.length === 1 ? T("foto", "photo") : T("fotos", "photos")}</span></header>
+        <div class="room-strip">${a.fotos.map((f) => {
+          const i = all.push({ src: f.src, cap: a.titulo }) - 1;
+          return `<button class="ph" data-i="${i}" aria-label="${T("Ampliar foto", "Enlarge photo")}: ${esc(a.titulo)}"><img src="${esc(f.src)}" alt="${esc(f.legenda || a.titulo)}" loading="lazy"></button>`;
+        }).join("")}</div>
+        ${(a.itens || []).length ? `<div class="room-items">${a.itens.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+      </article>`).join("");
+    $$("#rooms .ph").forEach((b) => b.addEventListener("click", () => Fotos.open(all, +b.dataset.i)));
+  } else {
+    $("#rooms").remove();
+    $("#rooms-chips").innerHTML = G.ambientes.map((a) => `<span>${esc(a.titulo)}</span>`).join("");
+  }
 
   // O bairro: passeios viram cartas empilhadas; o resto vira lista do dia a dia
   const route = (p) => p.busca
@@ -229,7 +244,7 @@
   const status = $("#topbar-status");
   const sections = [["#essencial", T("01 · O essencial", "01 · Essentials")], ["#chegada", T("02 · Chegada", "02 · Arrival")], ["#casa", T("03 · A casa", "03 · The home")], ["#bairro", T("04 · O bairro", "04 · The area")], ["#regras", T("05 · Combinados", "05 · House rules")], ["#saida", T("06 · Saída", "06 · Check-out")]]
     .map(([s, l]) => [$(s), l]);
-  const baseStatus = firstName ? `${firstName} · ${T("Ap", "Apt")} 202` : "Catete · Rio";
+  const baseStatus = firstName ? `${firstName} · ${T("Ap", "Apt")} 203` : "Catete · Rio";
   let dist = 0;
 
   function layout() {

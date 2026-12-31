@@ -320,8 +320,9 @@ body:has(.host-panel:not([hidden])) .is-missing { color: #d23c2c !important; fon
 .photo-soon svg { width: 30px; height: 30px; opacity: .8; }
 .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 4px; scrollbar-width: none; }
 .gallery::-webkit-scrollbar { display: none; }
-.g-item { position: relative; flex: 0 0 86%; aspect-ratio: 4 / 3; scroll-snap-align: start; padding: 0; }
-.g-item:only-child { flex-basis: 100%; }
+.g-item { position: relative; flex: 0 0 72%; aspect-ratio: 3 / 4; scroll-snap-align: start; padding: 0; }
+.g-item:only-child { flex-basis: 100%; aspect-ratio: 4 / 5; }
+@media (min-width: 700px) { .g-item { flex-basis: 32%; } .g-item:only-child { flex-basis: 50%; } }
 .g-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .g-item span { position: absolute; left: 8px; bottom: 8px; padding: 4px 9px; border-radius: 999px; background: rgba(0, 0, 0, .55); color: #fff; font-size: .74rem; font-weight: 600; }
 .room-info { padding: 10px 12px 12px; }
