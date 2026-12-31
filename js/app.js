@@ -76,7 +76,6 @@
   $("#hero-hello").textContent = firstName ? T(`Olá, ${firstName}! Que bom ter você aqui.`, `Hi ${firstName}! So glad to have you here.`) : T("Seja bem-vindo(a)!", "Welcome!");
   document.title = firstName ? T(`${firstName}, seu guia — ${G.nome}`, `${firstName}, your guide — ${G.nome}`) : T(`Guia do Hóspede — ${G.nome}`, `Guest Guide — ${G.nome}`);
   I18N.button($("#lang-toggle"));
-  $("#cinema-link").href = "experiencia.html" + location.search.replace(/[?&]anfitriao(=[^&]*)?/, "").replace(/^&/, "?");
   $("#addr-rua").textContent = G.endereco.rua;
   $("#addr-comp").textContent = `${G.endereco.complemento} · ${G.endereco.andar} · ${G.endereco.bairro}, ${G.endereco.cidade}`;
   $("#addr-copy").addEventListener("click", () => copy(`${G.endereco.rua}, ${G.endereco.complemento} - ${G.endereco.bairro}, ${G.endereco.cidade}`, T("Endereço", "Address")));
